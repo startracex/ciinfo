@@ -1,6 +1,6 @@
 {
   "private": true,
   "dependencies": {
-    "ci-info": "latest"
+    "ci-info": "^4.5.0"
   }
 }
