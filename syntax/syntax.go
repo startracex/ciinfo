@@ -1,6 +1,7 @@
 package syntax
 
 import (
+	"slices"
 	"strings"
 )
 
@@ -62,12 +63,7 @@ func (r *PR) Match(env map[string]string) bool {
 		return env[r.StrictEqual] != ""
 
 	case r.StrictEqual != "" && len(r.EqualsAnyOf) > 0:
-		for _, v := range r.EqualsAnyOf {
-			if env[r.StrictEqual] == v {
-				return true
-			}
-		}
-		return false
+		return slices.Contains(r.EqualsAnyOf, env[r.StrictEqual])
 
 	case r.StrictEqual != "" && r.NotEqual != "":
 		val, ok := env[r.StrictEqual]
